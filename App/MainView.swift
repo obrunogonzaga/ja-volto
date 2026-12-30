@@ -5,10 +5,10 @@ struct MainView: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            TimerFace(controller: controller, dialSize: 300)
+            TimerFace(controller: controller, signWidth: 300)
                 .padding(24)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(Palette.band(controller.data.phase))
+                .background(DoorView(inset: 34))
             ScrollView {
                 VStack(alignment: .leading, spacing: 28) {
                     NoticeView(controller: controller)
@@ -23,23 +23,33 @@ struct MainView: View {
             .background(.background)
         }
         .ignoresSafeArea()
-        .animation(.easeInOut(duration: 0.3), value: controller.data.phase)
         .sheet(isPresented: $controller.isAskingConsent) { ConsentSheet(controller: controller) }
     }
 }
 
 struct LogSection: View {
     let controller: FocusController
+    @Environment(\.colorScheme) private var colorScheme
 
     private var data: FocusData { controller.data }
     private var weekCount: Int { data.recentDays(7, until: controller.now).map(\.sessions).reduce(0, +) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(Texts.today(data.sessions(on: controller.now))).font(.system(.largeTitle, design: .rounded, weight: .bold))
+            SignHeading(Texts.today(data.sessions(on: controller.now)), size: 32)
             Text(summary).foregroundStyle(.secondary)
-            BarsView(days: data.recentDays(14, until: controller.now)).frame(height: 130).padding(.top, 10)
+            tallies.padding(.top, 14)
             if !data.sessionsByDay.isEmpty { history }
+        }
+    }
+
+    private var todayInk: Color { colorScheme == .dark ? Palette.yellow : Palette.red }
+
+    private var tallies: some View {
+        let days = data.recentDays(14, until: controller.now)
+        return VStack(spacing: 14) {
+            TallyWeek(days: Array(days.prefix(7)), ink: .secondary, todayInk: todayInk)
+            TallyWeek(days: Array(days.suffix(7)), today: days.last?.day, ink: .primary, todayInk: todayInk)
         }
     }
 

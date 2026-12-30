@@ -12,7 +12,7 @@ struct FocusWidgetView: View {
     var body: some View {
         content
             .foregroundStyle(.white)
-            .containerBackground(Palette.band(phase), for: .widget)
+            .containerBackground(Palette.door, for: .widget)
     }
 
     @ViewBuilder private var content: some View {
@@ -25,7 +25,7 @@ struct FocusWidgetView: View {
 
     private var small: some View {
         VStack(spacing: 8) {
-            dial(showsNumbers: false)
+            sign
             HStack {
                 countdown(size: 26)
                 Spacer(minLength: 4)
@@ -36,9 +36,8 @@ struct FocusWidgetView: View {
 
     private var medium: some View {
         HStack(spacing: 18) {
-            dial(showsNumbers: true)
+            sign
             VStack(alignment: .leading, spacing: 4) {
-                Text(title).font(.subheadline.weight(.medium))
                 countdown(size: 40)
                 Text(Texts.today(sessionsToday)).font(.subheadline)
                 Spacer(minLength: 4)
@@ -50,26 +49,23 @@ struct FocusWidgetView: View {
 
     private var large: some View {
         VStack(spacing: 16) {
-            medium.frame(maxHeight: 150)
-            BarsView(days: entry.data.recentDays(7, until: entry.date), todayColor: .white, barColor: .white.opacity(0.5))
+            sign
+            HStack {
+                countdown(size: 40)
+                Spacer(minLength: 8)
+                actionButton
+            }
+            week
         }
     }
 
-    private var title: String {
-        switch phase {
-        case .idle: "Pronto para focar"
-        case .focus: "Em foco"
-        case .rest: "Pausa"
-        }
-    }
+    private var isFullColor: Bool { renderingMode == .fullColor }
 
-    private func dial(showsNumbers: Bool) -> some View {
-        DialView(
-            minutes: entry.data.secondsLeft(at: entry.date) / 60,
-            phase: phase,
-            showsNumbers: showsNumbers,
-            isMonochrome: renderingMode != .fullColor
-        )
+    private var sign: some View { SignView(sign: Sign(entry.data), isMonochrome: !isFullColor) }
+
+    private var week: some View {
+        let days = entry.data.recentDays(7, until: entry.date)
+        return TallyWeek(days: days, today: days.last?.day, ink: .white, todayInk: isFullColor ? Palette.yellow : .white)
     }
 
     @ViewBuilder private func countdown(size: CGFloat) -> some View {
@@ -88,15 +84,14 @@ struct FocusWidgetView: View {
 
     @ViewBuilder private var actionButton: some View {
         if phase == .focus {
-            Button(intent: StopFocusIntent()) { Label("Encerrar", systemImage: "stop.fill") }.buttonStyle(WidgetButton(phase: phase))
+            Button(intent: StopFocusIntent()) { Label("Encerrar", systemImage: "stop.fill") }.buttonStyle(WidgetButton())
         } else {
-            Button(intent: StartFocusIntent()) { Label("Começar", systemImage: "play.fill") }.buttonStyle(WidgetButton(phase: phase))
+            Button(intent: StartFocusIntent()) { Label("Começar", systemImage: "play.fill") }.buttonStyle(WidgetButton())
         }
     }
 }
 
 struct WidgetButton: ButtonStyle {
-    let phase: Phase
     @Environment(\.widgetRenderingMode) private var renderingMode
 
     func makeBody(configuration: Configuration) -> some View {
@@ -104,7 +99,7 @@ struct WidgetButton: ButtonStyle {
             .font(.subheadline.weight(.semibold))
             .padding(.horizontal, 12)
             .padding(.vertical, 7)
-            .foregroundStyle(renderingMode == .fullColor ? Palette.band(phase) : .primary)
-            .background(Capsule().fill(renderingMode == .fullColor ? Color.white : .primary.opacity(0.2)))
+            .foregroundStyle(renderingMode == .fullColor ? Palette.navy : .white)
+            .background(RoundedRectangle(cornerRadius: 6).fill(renderingMode == .fullColor ? Palette.yellow : .white.opacity(0.2)))
     }
 }

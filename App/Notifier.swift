@@ -10,6 +10,7 @@ final class Notifier: NSObject, Notifying {
 
     private var onStart: () -> Void = {}
     private var onSkipBreak: () -> Void = {}
+    private let bell = UNNotificationSound(named: UNNotificationSoundName("sininho.caf"))
     private var center: UNUserNotificationCenter { .current() }
 
     func activate(onStart: @escaping () -> Void, onSkipBreak: @escaping () -> Void) {
@@ -33,18 +34,18 @@ final class Notifier: NSObject, Notifying {
     }
 
     func focusCompleted(sessionsToday: Int, breakMinutes: Int) {
-        send(ID.focusEnded, title: "Sessão concluída", body: "\(Texts.today(sessionsToday)). Descanse \(breakMinutes) minutos.")
+        send(ID.focusEnded, title: "Voltei!", body: "Sessão concluída: \(Texts.today(sessionsToday)). Cafezinho de \(breakMinutes) minutos.", sound: bell)
     }
 
     func breakCompleted() {
-        send(ID.breakEnded, title: "Fim da pausa", body: "Aperte ⌥⇧F para a próxima sessão.")
+        send(ID.breakEnded, title: "Acabou o cafezinho", body: "Aperte ⌥⇧F para a próxima sessão.", sound: .default)
     }
 
-    private func send(_ category: String, title: String, body: String) {
+    private func send(_ category: String, title: String, body: String, sound: UNNotificationSound) {
         let content = UNMutableNotificationContent()
         content.title = title
         content.body = body
-        content.sound = .default
+        content.sound = sound
         content.categoryIdentifier = category
         center.removeAllDeliveredNotifications()
         center.add(UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil))

@@ -123,17 +123,9 @@ extension FocusData {
         _ = state.advance(at: now)
         var states = [(date: now, data: state)]
         while let end = state.endsAt {
-            states += state.minuteMarks(after: states.last?.date ?? now, until: end).map { ($0, state) }
             _ = state.advance(at: end)
             states.append((end, state))
         }
         return states
-    }
-
-    private func minuteMarks(after start: Date, until end: Date) -> [Date] {
-        let minutes = Int(end.timeIntervalSince(start) / 60)
-        return stride(from: minutes, to: 0, by: -1)
-            .map { end.addingTimeInterval(TimeInterval(-$0 * 60)) }
-            .filter { $0 > start }
     }
 }

@@ -64,12 +64,8 @@ struct FocusDataTests {
 
     @Test func upcomingStates_focusing_coversFocusBreakAndIdle() {
         let states = focusing().upcomingStates(from: after(0.5))
-        #expect(states.count == 31)
-        #expect(states.map(\.date) == states.map(\.date).sorted())
-        #expect(states[1].date == after(1))
-        #expect(states.first { $0.data.phase == .rest }?.date == after(25))
-        #expect(states.last?.date == after(30))
-        #expect(states.last?.data.phase == .idle)
+        #expect(states.map(\.date) == [after(0.5), after(25), after(30)])
+        #expect(states.map(\.data.phase) == [.focus, .rest, .idle])
     }
 
     @Test func upcomingStates_idle_hasOneState() {
