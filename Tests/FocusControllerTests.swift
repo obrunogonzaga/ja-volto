@@ -49,6 +49,16 @@ struct FocusControllerTests {
         await controller.waitForApps()
     }
 
+    @Test func setFocusMinutes_choices_clampsAndPersists() {
+        let controller = makeController()
+        controller.setFocusMinutes(45)
+        #expect(controller.secondsLeft == 2700)
+        #expect(controller.minutesLeft == 45)
+        #expect(store.load().focusMinutes == 45)
+        controller.setFocusMinutes(0)
+        #expect(controller.data.focusMinutes == 5)
+    }
+
     @Test func start_firstTime_asksBeforeClosing() async {
         let controller = makeController()
         controller.start()

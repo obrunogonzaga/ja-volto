@@ -43,6 +43,7 @@ struct LogSection: View {
         }
     }
 
+    private var weekMinutes: Int { data.recentDays(7, until: controller.now).map { data.focusedMinutes(on: $0.day) }.reduce(0, +) }
     private var todayInk: Color { colorScheme == .dark ? Palette.yellow : Palette.red }
 
     private var tallies: some View {
@@ -54,8 +55,8 @@ struct LogSection: View {
     }
 
     private var summary: String {
-        guard weekCount > 0 else { return "Cada 25 minutos concluídos contam aqui." }
-        return "\(weekCount) nos últimos 7 dias, \(Texts.minutes(weekCount * FocusData.sessionMinutes)) de foco."
+        guard weekCount > 0 else { return "Cada sessão concluída conta aqui." }
+        return "\(weekCount) nos últimos 7 dias, \(Texts.minutes(weekMinutes)) de foco."
     }
 
     private var history: some View {

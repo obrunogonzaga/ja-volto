@@ -137,6 +137,11 @@ extension FocusController {
         commit()
     }
 
+    func setFocusMinutes(_ minutes: Int) {
+        data.focusMinutes = FocusData.clampedFocus(minutes)
+        commit()
+    }
+
     func setBreakMinutes(_ minutes: Int) {
         data.breakMinutes = minutes
         commit()

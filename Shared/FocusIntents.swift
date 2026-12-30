@@ -8,7 +8,7 @@ enum FocusCommands {
 
 struct StartFocusIntent: AudioPlaybackIntent {
     static let title: LocalizedStringResource = "Começar sessão de foco"
-    static let description = IntentDescription("Começa uma sessão de 25 minutos e fecha os apps escolhidos.")
+    static let description = IntentDescription("Começa uma sessão com o tempo escolhido no app e fecha os apps escolhidos.")
 
     @MainActor
     func perform() async throws -> some IntentResult {

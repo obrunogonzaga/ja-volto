@@ -9,9 +9,7 @@ struct TimerFace: View {
     var body: some View {
         VStack(spacing: signWidth * 0.05) {
             FlippingSign(sign: Sign(data)).frame(width: signWidth)
-            Text(Texts.clock(controller.secondsLeft))
-                .font(.system(size: signWidth * 0.2, weight: .semibold, design: .rounded))
-                .monospacedDigit()
+            FocusClock(controller: controller, plateHeight: signWidth * 0.21)
             Text(status).font(.callout).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
             buttons.padding(.top, 4)
         }

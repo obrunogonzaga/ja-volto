@@ -17,6 +17,30 @@ struct FocusDataTests {
         #expect(focusing().endsAt == after(25))
     }
 
+    @Test func startFocus_chosenMinutes_usesThem() {
+        var data = FocusData()
+        data.focusMinutes = 50
+        #expect(data.secondsLeft(at: start) == 3000)
+        data.startFocus(at: start)
+        #expect(data.endsAt == after(50))
+    }
+
+    @Test func focusedMinutes_mixedDurations_sumsRealTime() {
+        var data = FocusData()
+        data.sessionsByDay = [FocusData.dayKey(after(50)): 2]
+        #expect(data.focusedMinutes(on: after(50)) == 50)
+        data.focusMinutes = 45
+        data.startFocus(at: start)
+        data.focusMinutes = 10
+        _ = data.advance(at: after(45))
+        #expect(data.focusedMinutes(on: after(45)) == 95)
+    }
+
+    @Test func decode_focusMinutesOutOfRange_clamps() throws {
+        let data = try JSONDecoder().decode(FocusData.self, from: Data(#"{"focusMinutes":900}"#.utf8))
+        #expect(data.focusMinutes == 90)
+    }
+
     @Test func minutesLeft_partialMinute_roundsUp() {
         #expect(focusing().minutesLeft(at: after(8.5)) == 17)
         #expect(focusing().minutesLeft(at: after(24.99)) == 1)
