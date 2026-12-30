@@ -41,6 +41,8 @@ struct FocusData: Codable, Equatable, Sendable {
     var appsToReopen: [BlockedApp] = []
     var sessionsByDay: [String: Int] = [:]
     var minutesByDay: [String: Int] = [:]
+    var note = ""
+    var log: [FocusSession] = []
 
     init() {}
 
@@ -56,6 +58,8 @@ struct FocusData: Codable, Equatable, Sendable {
         appsToReopen = try values.decodeIfPresent([BlockedApp].self, forKey: .appsToReopen) ?? []
         sessionsByDay = try values.decodeIfPresent([String: Int].self, forKey: .sessionsByDay) ?? [:]
         minutesByDay = try values.decodeIfPresent([String: Int].self, forKey: .minutesByDay) ?? [:]
+        note = try values.decodeIfPresent(String.self, forKey: .note) ?? ""
+        log = try values.decodeIfPresent([FocusSession].self, forKey: .log) ?? []
     }
 }
 
@@ -107,6 +111,7 @@ extension FocusData {
         }
         minutesByDay[Self.dayKey(now)] = focusedMinutes(on: now) + currentMinutes
         sessionsByDay[Self.dayKey(now), default: 0] += 1
+        log.append(FocusSession(id: UUID(), startedAt: startedAt ?? now, minutes: currentMinutes, note: note.trimmingCharacters(in: .whitespaces)))
         run(.rest, from: now, minutes: breakMinutes)
         return .focusCompleted
     }

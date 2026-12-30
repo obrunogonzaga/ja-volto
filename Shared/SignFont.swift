@@ -26,7 +26,7 @@ struct SignText: View {
     }
 
     var body: some View {
-        Text(Self.overhangRoom + text + Self.overhangRoom).font(SignFont.size(size)).lineLimit(1).accessibilityLabel(text)
+        Text(Self.overhangRoom + text + Self.overhangRoom).font(SignFont.size(size)).lineLimit(1).minimumScaleFactor(0.6).accessibilityLabel(text)
     }
 }
 

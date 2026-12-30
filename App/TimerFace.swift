@@ -10,6 +10,7 @@ struct TimerFace: View {
         VStack(spacing: signWidth * 0.05) {
             FlippingSign(sign: Sign(data)).frame(width: signWidth)
             FocusClock(controller: controller, plateHeight: signWidth * 0.21)
+            NoteField(controller: controller, tagLimit: 3)
             Text(status).font(.callout).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
             buttons.padding(.top, 4)
         }

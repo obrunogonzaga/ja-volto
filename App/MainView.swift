@@ -5,8 +5,9 @@ struct MainView: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            TimerFace(controller: controller, signWidth: 300)
-                .padding(24)
+            TimerFace(controller: controller, signWidth: 270)
+                .padding(.horizontal, 60)
+                .padding(.vertical, 24)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .background(DoorView(inset: 34))
             ScrollView {
@@ -39,6 +40,8 @@ struct LogSection: View {
             SignHeading(Texts.today(data.sessions(on: controller.now)), size: 32)
             Text(summary).foregroundStyle(.secondary)
             tallies.padding(.top, 14)
+            sessions(on: FocusData.dayKey(controller.now)).padding(.top, 14)
+            if !tagTotals.isEmpty { TagTotals(totals: tagTotals).padding(.top, 14) }
             if !data.sessionsByDay.isEmpty { history }
         }
     }
@@ -56,13 +59,24 @@ struct LogSection: View {
 
     private var summary: String {
         guard weekCount > 0 else { return "Cada sessão concluída conta aqui." }
-        return "\(weekCount) nos últimos 7 dias, \(Texts.minutes(weekMinutes)) de foco."
+        return "\(weekCount) nos últimos 7 dias, \(Texts.duration(weekMinutes)) de foco."
+    }
+
+    private var tagTotals: [TagTotal] { data.tagTotals(days: 7, until: controller.now) }
+
+    private func sessions(on day: String) -> some View {
+        VStack(spacing: 4) {
+            ForEach(data.log(onDay: day)) { session in
+                SessionRow(session: session) { controller.editNote(of: session.id, to: $0) }
+            }
+        }
     }
 
     private var history: some View {
         DisclosureGroup("Todos os dias") {
             ForEach(data.sessionsByDay.sorted { $0.key > $1.key }, id: \.key) { day, count in
-                LabeledContent(label(for: day), value: Texts.sessions(count)).padding(.vertical, 2)
+                LabeledContent(label(for: day), value: Texts.sessions(count)).fontWeight(.medium).padding(.top, 6)
+                sessions(on: day)
             }
         }
         .padding(.top, 8)

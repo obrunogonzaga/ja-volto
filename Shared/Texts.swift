@@ -10,6 +10,12 @@ enum Texts {
 
     static func minutes(_ count: Int) -> String { count == 1 ? "1 minuto" : "\(count) minutos" }
 
+    static func duration(_ minutes: Int) -> String {
+        let (hours, rest) = minutes.quotientAndRemainder(dividingBy: 60)
+        guard hours > 0 else { return "\(rest) min" }
+        return rest == 0 ? "\(hours) h" : "\(hours) h \(rest) min"
+    }
+
     static func hour(_ date: Date) -> String {
         date.formatted(.dateTime.hour(.twoDigits(amPM: .omitted)).minute(.twoDigits).locale(locale))
     }

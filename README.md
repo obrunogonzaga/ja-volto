@@ -3,6 +3,7 @@
 Timer de foco para a barra de menus do Mac: fecha os apps que distraem durante a sessão e reabre no fim.
 
 - **⌥⇧F** começa uma sessão de 25 minutos, ou do tempo que você escolher (5 a 90)
+- Anota no que você vai focar, com `#tags`, e soma o tempo por tag
 - Fecha os apps da lista (padrão: Slack, Mail e Mensagens) e reabre só os que estavam abertos
 - A placa na porta vira e mostra a hora da volta: "Já volto às 15:25"
 - Avisa no fim da sessão, com sininho de porta de loja, e no fim da pausa
