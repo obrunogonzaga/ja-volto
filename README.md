@@ -38,3 +38,7 @@ Widget/   # widget e botão da Central de Controle
 Tests/    # testes de Core e Shared
 Config/   # Info.plist e entitlements
 ```
+
+## Licença
+
+[MIT](LICENSE)
