@@ -15,6 +15,13 @@ struct Sign: Equatable, Sendable {
         }
     }
 
+    init(countdown data: FocusData, minutes: Int) {
+        phase = data.phase
+        title = "\(minutes) min"
+        let time = data.endsAt.map(Texts.hour) ?? ""
+        subtitle = data.phase == .rest ? "café até \(time)" : "volto às \(time)"
+    }
+
     var board: Color {
         switch phase {
         case .idle: .white

@@ -9,6 +9,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var hotKey: HotKey?
     private var ticker: Ticker?
     private lazy var window = MainWindow(controller: controller)
+    private lazy var floatingSign = FloatingSign(controller: controller)
 
     override init() {
         controller = FocusController(store: .appGroup, closer: AppCloser(), notifier: notifier)
@@ -24,6 +25,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if hotKey == nil { controller.notice = "O atalho ⌥⇧F já está em uso. Comece as sessões pela barra de menus." }
         ticker?.update(isRunning: controller.data.phase != .idle)
         controller.resume()
+        floatingSign.update()
         if !controller.data.hasApprovedClosing { window.show() }
     }
 
@@ -54,6 +56,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func handleChange() {
         ticker?.update(isRunning: controller.data.phase != .idle)
+        floatingSign.update()
         WidgetCenter.shared.reloadAllTimelines()
     }
 }

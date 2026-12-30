@@ -37,6 +37,7 @@ struct FocusData: Codable, Equatable, Sendable {
     var focusMinutes = Self.defaultFocusMinutes
     var breakMinutes = 5
     var hasApprovedClosing = false
+    var showsFloatingSign = true
     var blockedApps = BlockedApp.defaults
     var appsToReopen: [BlockedApp] = []
     var sessionsByDay: [String: Int] = [:]
@@ -54,6 +55,7 @@ struct FocusData: Codable, Equatable, Sendable {
         focusMinutes = Self.clampedFocus(try values.decodeIfPresent(Int.self, forKey: .focusMinutes) ?? Self.defaultFocusMinutes)
         breakMinutes = try values.decodeIfPresent(Int.self, forKey: .breakMinutes) ?? 5
         hasApprovedClosing = try values.decodeIfPresent(Bool.self, forKey: .hasApprovedClosing) ?? false
+        showsFloatingSign = try values.decodeIfPresent(Bool.self, forKey: .showsFloatingSign) ?? true
         blockedApps = try values.decodeIfPresent([BlockedApp].self, forKey: .blockedApps) ?? BlockedApp.defaults
         appsToReopen = try values.decodeIfPresent([BlockedApp].self, forKey: .appsToReopen) ?? []
         sessionsByDay = try values.decodeIfPresent([String: Int].self, forKey: .sessionsByDay) ?? [:]

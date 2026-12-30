@@ -1,4 +1,5 @@
 import Foundation
+import Observation
 import Testing
 
 @MainActor
@@ -57,6 +58,18 @@ struct FocusControllerTests {
         #expect(store.load().focusMinutes == 45)
         controller.setFocusMinutes(0)
         #expect(controller.data.focusMinutes == 5)
+    }
+
+    @Test func tick_sameMinute_keepsObserversQuiet() {
+        let controller = makeController()
+        controller.approveAndStart()
+        nonisolated(unsafe) var changes = 0
+        withObservationTracking { _ = (controller.data, controller.minutesLeft) } onChange: { changes += 1 }
+        controller.tick()
+        #expect(changes == 0)
+        controller.setFloatingSign(false)
+        #expect(changes == 1)
+        #expect(!store.load().showsFloatingSign)
     }
 
     @Test func notes_edits_persistWithoutReloading() async {
