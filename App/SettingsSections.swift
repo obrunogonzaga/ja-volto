@@ -18,7 +18,7 @@ struct AppsSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Fechados durante o foco").font(.title2.bold())
+            SignHeading("Fechados durante o foco", size: 21)
             if controller.data.blockedApps.isEmpty {
                 Text("Nada será fechado. O timer só conta o tempo.").foregroundStyle(.secondary)
             }
@@ -71,7 +71,7 @@ struct PreferencesSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Ajustes").font(.title2.bold())
+            SignHeading("Ajustes", size: 21)
             Picker("Duração da pausa", selection: breakMinutes) {
                 ForEach([5, 10, 15], id: \.self) { Text(Texts.minutes($0)).tag($0) }
             }

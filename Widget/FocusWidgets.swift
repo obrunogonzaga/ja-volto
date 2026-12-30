@@ -54,6 +54,6 @@ struct StartFocusControl: ControlWidget {
             }
         }
         .displayName("Começar foco")
-        .description("Começa uma sessão de 25 minutos.")
+        .description("Começa uma sessão com o tempo escolhido no app.")
     }
 }

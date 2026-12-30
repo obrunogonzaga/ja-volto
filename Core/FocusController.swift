@@ -111,12 +111,16 @@ final class FocusController {
     private func commit() {
         now = clock()
         refreshMinutes()
+        save()
+        onChange()
+    }
+
+    private func save() {
         do {
             try store.save(data)
         } catch {
             notice = "Não consegui salvar o registro: \(error.localizedDescription)"
         }
-        onChange()
     }
 
     private func refreshMinutes() {
@@ -134,6 +138,22 @@ extension FocusController {
 
     func remove(_ app: BlockedApp) {
         data.blockedApps.removeAll { $0.id == app.id }
+        commit()
+    }
+
+    func setNote(_ text: String) {
+        data.note = FocusNote.clean(text)
+        save()
+    }
+
+    func editNote(of id: UUID, to text: String) {
+        guard let index = data.log.firstIndex(where: { $0.id == id }) else { return }
+        data.log[index].note = FocusNote.clean(text)
+        save()
+    }
+
+    func setFocusMinutes(_ minutes: Int) {
+        data.focusMinutes = FocusData.clampedFocus(minutes)
         commit()
     }
 

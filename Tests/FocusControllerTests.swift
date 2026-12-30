@@ -49,6 +49,30 @@ struct FocusControllerTests {
         await controller.waitForApps()
     }
 
+    @Test func setFocusMinutes_choices_clampsAndPersists() {
+        let controller = makeController()
+        controller.setFocusMinutes(45)
+        #expect(controller.secondsLeft == 2700)
+        #expect(controller.minutesLeft == 45)
+        #expect(store.load().focusMinutes == 45)
+        controller.setFocusMinutes(0)
+        #expect(controller.data.focusMinutes == 5)
+    }
+
+    @Test func notes_edits_persistWithoutReloading() async {
+        let controller = makeController()
+        var reloads = 0
+        controller.setNote("Proposta #aifbr")
+        controller.approveAndStart()
+        await pass(minutes: 25, controller)
+        controller.onChange = { reloads += 1 }
+        controller.editNote(of: controller.data.log[0].id, to: "Contrato #aifbr")
+        controller.setNote("Outra")
+        #expect(reloads == 0)
+        #expect(store.load().log.map(\.note) == ["Contrato #aifbr"])
+        #expect(store.load().note == "Outra")
+    }
+
     @Test func start_firstTime_asksBeforeClosing() async {
         let controller = makeController()
         controller.start()
