@@ -74,7 +74,9 @@ final class FocusController {
 
     func tick() {
         now = clock()
-        let event = data.advance(at: now)
+        var next = data
+        let event = next.advance(at: now)
+        if event != nil { data = next }
         refreshMinutes()
         guard let event else { return }
         commit()
@@ -159,6 +161,11 @@ extension FocusController {
 
     func setBreakMinutes(_ minutes: Int) {
         data.breakMinutes = minutes
+        commit()
+    }
+
+    func setFloatingSign(_ isShown: Bool) {
+        data.showsFloatingSign = isShown
         commit()
     }
 

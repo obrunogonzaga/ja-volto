@@ -76,6 +76,7 @@ struct PreferencesSection: View {
                 ForEach([5, 10, 15], id: \.self) { Text(Texts.minutes($0)).tag($0) }
             }
             .fixedSize()
+            Toggle("Mostrar plaquinha flutuante durante a sessão", isOn: floatingSign)
             Toggle("Abrir ao iniciar o Mac", isOn: $opensAtLogin).onChange(of: opensAtLogin, updateLoginItem)
             if areNotificationsDenied { notificationsWarning }
         }
@@ -84,6 +85,10 @@ struct PreferencesSection: View {
 
     private var breakMinutes: Binding<Int> {
         Binding(get: { controller.data.breakMinutes }, set: controller.setBreakMinutes)
+    }
+
+    private var floatingSign: Binding<Bool> {
+        Binding(get: { controller.data.showsFloatingSign }, set: controller.setFloatingSign)
     }
 
     private var notificationsWarning: some View {
